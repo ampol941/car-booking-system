@@ -59,10 +59,10 @@ git --version
 
 ```bash
 cd ~
-git clone <ที่อยู่ repository ของโปรเจกต์> car-booking-system
+git clone https://github.com/ampol941/car-booking-system.git car-booking-system
 cd car-booking-system
 ```
-แทน `<ที่อยู่ repository ของโปรเจกต์>` ด้วยลิงก์ที่ได้รับจากผู้ดูแล เช่น `https://github.com/ชื่อบัญชี/car-booking-system.git`
+repository นี้เป็นแบบ **Private** ผู้ที่จะดึงโค้ดต้องได้รับเชิญจากเจ้าของ (ampol941) ก่อน และเมื่อ Git ถามให้ล็อกอิน ให้ใช้บัญชี GitHub ของตัวเอง
 
 > คำสั่งในขั้นต่อ ๆ ไป **ต้องพิมพ์ในโฟลเดอร์ `car-booking-system` เสมอ**
 > ถ้าเปิด Git Bash ใหม่ ให้พิมพ์ `cd ~/car-booking-system` ก่อน
