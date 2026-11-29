@@ -1,0 +1,47 @@
+<?php
+
+return [
+    'after_or_equal' => ':attribute ต้องเป็นวันที่ตั้งแต่ :date เป็นต้นไป',
+    'boolean' => ':attribute ต้องเป็นจริงหรือเท็จ',
+    'date' => ':attribute ต้องเป็นวันที่ที่ถูกต้อง',
+    'date_format' => ':attribute ต้องอยู่ในรูปแบบ :format',
+    'email' => ':attribute ต้องเป็นอีเมลที่ถูกต้อง',
+    'exists' => ':attribute ที่เลือกไม่ถูกต้อง',
+    'in' => ':attribute ที่เลือกไม่ถูกต้อง',
+    'integer' => ':attribute ต้องเป็นตัวเลขจำนวนเต็ม',
+    'max' => [
+        'numeric' => ':attribute ต้องไม่เกิน :max',
+        'string' => ':attribute ต้องมีความยาวไม่เกิน :max ตัวอักษร',
+    ],
+    'min' => [
+        'numeric' => ':attribute ต้องมีค่าอย่างน้อย :min',
+        'string' => ':attribute ต้องมีความยาวอย่างน้อย :min ตัวอักษร',
+    ],
+    'regex' => 'รูปแบบ :attribute ไม่ถูกต้อง',
+    'required' => 'กรุณาระบุ:attribute',
+    'string' => ':attribute ต้องเป็นข้อความ',
+    'unique' => ':attribute นี้มีอยู่ในระบบแล้ว',
+
+    'attributes' => [
+        'requester_name' => 'ชื่อ-นามสกุล',
+        'department' => 'แผนกวิชา/ฝ่าย',
+        'phone' => 'เบอร์โทรศัพท์',
+        'purpose' => 'วัตถุประสงค์',
+        'destination' => 'สถานที่ปลายทาง',
+        'travel_date' => 'วันที่เดินทาง',
+        'depart_time' => 'เวลาออกเดินทาง',
+        'return_date' => 'วันที่กลับ',
+        'return_time' => 'เวลากลับ',
+        'passengers' => 'จำนวนผู้โดยสาร',
+        'note' => 'หมายเหตุ',
+        'status' => 'สถานะ',
+        'vehicle_id' => 'รถ',
+        'driver_id' => 'พนักงานขับรถ',
+        'admin_note' => 'หมายเหตุ',
+        'name' => 'ชื่อ',
+        'plate_number' => 'ทะเบียนรถ',
+        'type' => 'ประเภทรถ',
+        'email' => 'อีเมล',
+        'password' => 'รหัสผ่าน',
+    ],
+];

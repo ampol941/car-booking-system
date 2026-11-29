@@ -1,0 +1,53 @@
+# ระบบจองรถออนไลน์ วิทยาลัยอาชีวศึกษาอุตรดิตถ์
+# วิธีใช้: ดู docs/DOCKER.md   (ค่าตั้งจริงอยู่ใน .env — คัดลอกจาก .env.example)
+name: car-booking
+
+services:
+  # Laravel (PHP-FPM) + ฐานข้อมูล SQLite (ไฟล์อยู่ใน volume db-data)
+  app:
+    build:
+      context: .
+      target: app
+    image: car-booking-app:local
+    env_file:
+      - .env
+    environment:
+      # ค่าที่ผูกกับโครงสร้างใน Docker (ไม่ใช่ความลับ)
+      APP_ENV: production
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /data/database.sqlite
+      LOG_CHANNEL: stderr
+    volumes:
+      - db-data:/data
+      - storage-data:/var/www/html/storage
+    healthcheck:
+      # PHP-FPM ตอบ "pong" = พร้อม (entrypoint migrate เสร็จแล้ว)
+      test: ["CMD-SHELL", "SCRIPT_NAME=/fpm-ping SCRIPT_FILENAME=/fpm-ping REQUEST_METHOD=GET cgi-fcgi -bind -connect 127.0.0.1:9000 | grep -q pong"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  # nginx หน้าเว็บ — เปิดพอร์ตบนเครื่องตาม APP_PORT (ค่าเริ่มต้น 8080)
+  web:
+    build:
+      context: .
+      target: web
+    image: car-booking-web:local
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/up || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  db-data:        # ฐานข้อมูล SQLite (ห้ามลบ — ข้อมูลการจองทั้งหมดอยู่ที่นี่)
+  storage-data:   # ไฟล์ของแอป (log, cache, ไฟล์อัปโหลดในอนาคต)

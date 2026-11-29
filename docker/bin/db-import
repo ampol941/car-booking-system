@@ -1,0 +1,40 @@
+#!/bin/sh
+# นำไฟล์ฐานข้อมูล SQLite เดิมเข้า (อ่านจาก stdin) — แทนที่ฐานข้อมูลปัจจุบัน
+#   ใช้จากเครื่องหลัก:  docker compose exec -T app db-import < database/database.sqlite
+# ฐานข้อมูลเดิมจะถูกเก็บสำรองไว้ที่ /data/before-import-<วันเวลา>.sqlite
+set -e
+DB_FILE="${DB_DATABASE:-/data/database.sqlite}"
+DIR="$(dirname "$DB_FILE")"
+NEW="$DIR/.import-$$.sqlite"
+trap 'rm -f "$NEW"' EXIT
+
+cat > "$NEW"
+if [ ! -s "$NEW" ]; then
+    echo "ERROR: ไม่ได้รับข้อมูล (ลืมใส่ < ชื่อไฟล์ หรือใช้ PowerShell?)" >&2
+    exit 1
+fi
+if [ "$(head -c 15 "$NEW")" != "SQLite format 3" ]; then
+    echo "ERROR: ไฟล์ที่ส่งมาไม่ใช่ฐานข้อมูล SQLite" >&2
+    exit 1
+fi
+if [ "$(sqlite3 "$NEW" 'PRAGMA integrity_check;')" != "ok" ]; then
+    echo "ERROR: ไฟล์ฐานข้อมูลเสียหาย (integrity_check ไม่ผ่าน)" >&2
+    exit 1
+fi
+
+if [ -s "$DB_FILE" ]; then
+    KEEP="$DIR/before-import-$(date +%Y%m%d-%H%M%S).sqlite"
+    sqlite3 "$DB_FILE" ".backup '$KEEP'"
+    echo "สำรองฐานข้อมูลเดิมไว้ที่ $KEEP"
+fi
+
+rm -f "$DB_FILE-wal" "$DB_FILE-shm" "$DB_FILE-journal"
+mv "$NEW" "$DB_FILE"
+trap - EXIT
+
+cd /var/www/html
+php artisan migrate --force --no-interaction
+php artisan optimize:clear >/dev/null
+php artisan optimize >/dev/null
+echo "นำเข้าข้อมูลเรียบร้อย:"
+sqlite3 "$DB_FILE" "SELECT '  ผู้ใช้ ' || (SELECT COUNT(*) FROM users) || ' บัญชี, รถ ' || (SELECT COUNT(*) FROM vehicles) || ' คัน, คำขอ ' || (SELECT COUNT(*) FROM bookings) || ' รายการ';"

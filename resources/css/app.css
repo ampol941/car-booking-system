@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/*
+ * โทนสีวิทยาลัย (ทางการ): แดง #BC0202 (สีเพจวิทยาลัย) - ขาว - ทอง (ตามตราวิทยาลัย)
+ * ฟอนต์ Sarabun (ฟอนต์มาตรฐานหนังสือราชการ)
+ */
+@theme {
+    --font-sans: 'Sarabun', ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand-50: #fdf3f3;
+    --color-brand-100: #fbe3e3;
+    --color-brand-200: #f6c4c4;
+    --color-brand-300: #ec9a9a;
+    --color-brand-400: #de5f5f;
+    --color-brand-500: #cc2b2b;
+    --color-brand-600: #c41212;
+    --color-brand-700: #bc0202;
+    --color-brand-800: #960303;
+    --color-brand-900: #6b0606;
+
+    --color-pastel: #e8f1fb;
+    --color-pastel-line: #c9dcf0;
+    --color-pastel-ink: #1f4e79;
+
+    --color-gold: #b8913a;
+}
+
+@layer base {
+    body {
+        @apply bg-slate-50 text-slate-800 antialiased min-h-screen;
+    }
+}
+
+/* ---------- พื้นผิว ---------- */
+@utility card {
+    @apply rounded-md border border-slate-200 bg-white shadow-sm;
+}
+@utility card-header {
+    @apply flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-3;
+}
+@utility card-title {
+    @apply text-base font-semibold text-brand-800;
+}
+
+/* ---------- ปุ่ม ---------- */
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded border px-4 py-2 text-sm font-medium transition
+        focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 disabled:opacity-50 cursor-pointer;
+}
+@utility btn-primary {
+    @apply btn border-brand-700 bg-brand-700 text-white hover:border-brand-800 hover:bg-brand-800 focus-visible:ring-brand-400;
+}
+@utility btn-soft {
+    @apply btn border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50 focus-visible:ring-brand-300;
+}
+@utility btn-sky {
+    @apply btn border-pastel-line bg-pastel text-pastel-ink hover:bg-pastel-line focus-visible:ring-pastel-line;
+}
+@utility btn-success {
+    @apply btn border-emerald-700 bg-emerald-700 text-white hover:bg-emerald-800 focus-visible:ring-emerald-300;
+}
+@utility btn-warning {
+    @apply btn border-amber-500 bg-white text-amber-800 hover:bg-amber-50 focus-visible:ring-amber-300;
+}
+@utility btn-danger {
+    @apply btn border-red-700 bg-red-700 text-white hover:bg-red-800 focus-visible:ring-red-300;
+}
+@utility btn-danger-outline {
+    @apply btn border-red-300 bg-white text-red-700 hover:bg-red-50 focus-visible:ring-red-300;
+}
+@utility btn-sm {
+    @apply px-2.5 py-1 text-xs;
+}
+
+/* ---------- ฟอร์ม ---------- */
+@utility label {
+    @apply mb-1 block text-sm font-medium text-slate-700;
+}
+@utility input {
+    @apply block w-full rounded border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900
+        placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 focus:outline-none transition;
+}
+@utility input-error {
+    @apply border-red-500 focus:border-red-500 focus:ring-red-100;
+}
+@utility error-text {
+    @apply mt-1 text-xs text-red-700;
+}
+@utility section-title {
+    @apply mb-4 border-b border-slate-200 pb-2 text-base font-semibold text-brand-800;
+}
+
+/* ---------- สถานะ ---------- */
+@utility badge {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm border px-2 py-0.5 text-xs font-semibold;
+}
+@utility badge-approved {
+    @apply badge border-emerald-300 bg-emerald-50 text-emerald-800;
+}
+@utility badge-pending {
+    @apply badge border-amber-300 bg-amber-50 text-amber-800;
+}
+@utility badge-rejected {
+    @apply badge border-red-300 bg-red-50 text-red-800;
+}
+
+/* ---------- ตารางแบบทางการ ---------- */
+.table-formal {
+    @apply min-w-full border-collapse text-sm;
+}
+.table-formal thead th {
+    @apply border-b-2 border-brand-700 bg-brand-50 px-3 py-2.5 text-left text-xs font-semibold text-brand-800;
+}
+.table-formal tbody td {
+    @apply border-b border-slate-200 px-3 py-3 align-top;
+}
+.table-formal tbody tr:nth-child(even) {
+    @apply bg-slate-50;
+}
+
+/* แบนเนอร์สไลด์ */
+.slide {
+    @apply absolute inset-0 opacity-0 transition-opacity duration-700 pointer-events-none;
+}
+.slide.is-active {
+    @apply opacity-100 pointer-events-auto;
+}

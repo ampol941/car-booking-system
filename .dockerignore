@@ -1,0 +1,51 @@
+# ไม่ส่งเข้า image: ค่าตั้งจริง, ข้อมูล, ของที่ build ได้ใหม่
+
+# ค่าตั้งจริง (มีรหัสผ่าน/คีย์)
+.env
+.env.*
+!.env.example
+auth.json
+
+# ข้อมูล / ไฟล์สำรอง
+*.sql
+*.sql.gz
+*.sqlite
+*.sqlite-*
+*.sqlite3
+database/*.sqlite*
+backups/
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/testing/*
+storage/app/private/*
+storage/app/public/*
+storage/*.key
+bootstrap/cache/*.php
+
+# สร้างใหม่ใน Dockerfile
+vendor/
+node_modules/
+public/build/
+public/hot
+public/storage
+
+# ไม่จำเป็นต่อการรัน
+.git/
+.github/
+tests/
+docs/
+.phpunit.cache/
+.phpunit.result.cache
+.idea/
+.vscode/
+.fleet/
+.zed/
+*.log
+.DS_Store
+Thumbs.db
+compose*.yaml
+docker-compose*.yml
+Dockerfile
+.dockerignore

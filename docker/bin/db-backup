@@ -1,0 +1,9 @@
+#!/bin/sh
+# สำรองฐานข้อมูล SQLite แบบปลอดภัย (ระหว่างระบบเปิดอยู่ได้) แล้วส่งออกทาง stdout
+#   ใช้จากเครื่องหลัก:  docker compose exec -T app db-backup > backups/ชื่อไฟล์.sqlite
+set -e
+DB_FILE="${DB_DATABASE:-/data/database.sqlite}"
+TMP="$(mktemp /tmp/backup.XXXXXX)"
+trap 'rm -f "$TMP"' EXIT
+sqlite3 "$DB_FILE" ".backup '$TMP'"
+cat "$TMP"

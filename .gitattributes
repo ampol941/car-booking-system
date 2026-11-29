@@ -1,0 +1,25 @@
+* text=auto eol=lf
+
+*.blade.php diff=html
+*.css diff=css
+*.html diff=html
+*.md diff=markdown
+*.php diff=php
+
+/.github export-ignore
+CHANGELOG.md export-ignore
+.styleci.yml export-ignore
+
+# สคริปต์และไฟล์ตั้งค่าที่รันใน Docker ต้องเป็น LF เสมอ (กันปัญหาบน Windows)
+*.sh text eol=lf
+Dockerfile text eol=lf
+compose.yaml text eol=lf
+docker/** text eol=lf
+.env.example text eol=lf
+
+# ไฟล์ไบนารี
+*.sqlite binary
+*.jpg binary
+*.png binary
+*.ico binary
+*.docx binary
